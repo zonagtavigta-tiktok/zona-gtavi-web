@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>OAuth Callback — ZONA GTA VI</title>
+  <style>
+    body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:#080A10;color:#F8FAFC;display:flex;align-items:center;justify-content:center;min-height:100vh}
+    .card{background:#0F1B33;border:1px solid #243A63;border-radius:14px;padding:32px;max-width:640px;width:90%;text-align:center}
+    code{display:block;background:#080A10;padding:12px;border-radius:8px;word-break:break-all;color:#38D9FF;margin:16px 0}
+    button{background:#D61D2C;color:#fff;border:0;padding:12px 20px;border-radius:8px;font-weight:700;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>ZONA GTA VI — Autorización completada</h1>
+    <p>Copia el código OAuth de abajo para completar la conexión:</p>
+    <code id="codeBox">Cargando...</code>
+    <button onclick="navigator.clipboard.writeText(window.location.href)">Copiar URL completa</button>
+  </div>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('codeBox').textContent = params.get('code') || 'Sin parámetro code en la URL.';
+  </script>
+</body>
+</html>
